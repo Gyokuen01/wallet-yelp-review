@@ -10,6 +10,8 @@ REVIEW = (
 
 
 def main() -> None:
+    assert 1 <= len(REVIEW) <= 199, "review must fit the 199-character gate"
+    assert "\n" not in REVIEW, "review must stay on one line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(REVIEW)
